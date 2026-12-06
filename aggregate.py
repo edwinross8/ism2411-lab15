@@ -38,3 +38,40 @@ plt.show()
 
 # South had the highest total revenue at $605,454.95.
 
+
+# exercise 2 - Monthly revenue trend
+
+df["month"] = df["order_date"].dt.month
+
+monthly_revenue = df.groupby("month")["revenue"].sum().reset_index()
+
+plt.figure(figsize=(10, 5))
+plt.plot(monthly_revenue["month"], monthly_revenue["revenue"], marker="o")
+plt.title("Monthly Revenue Trend")
+plt.xlabel("Month")
+plt.ylabel("Revenue")
+plt.xticks(range(1, 13))
+plt.savefig("charts/q2_monthly_trend.png")
+plt.show()
+
+print(monthly_revenue)
+
+# Dec had the highest revenue at $199,684.11 and which was 25.82% above the average monthly revenue
+
+
+
+# exercise 3 - Order size distribution
+
+plt.figure(figsize=(10, 5))
+plt.hist(df["revenue"], bins=20, color="#60a5fa", edgecolor="black")
+plt.title("Order Size Distribution")
+plt.xlabel("Order Revenue")
+plt.ylabel("Number of Orders")
+plt.savefig("charts/q3_order_distribution.png")
+plt.show()
+
+print("Median order revenue:", df["revenue"].median())
+print("Mean order revenue:", df["revenue"].mean())
+
+# The distribution is right skewed because a small number of large orders upped the mean above the median
+
